@@ -13,7 +13,7 @@ class Node{
     }
     ~Node(){
         if(next!=NULL){
-            cout<<"Node "<<data<<endl;
+            // cout<<"Node "<<data<<endl;
             delete next;
             next=NULL;
         }
@@ -21,16 +21,17 @@ class Node{
 };
 
 class list{
+    public:
     Node* head;
     Node* tail;
 
-    public:
+
     list(){
         head=tail=NULL;
     }
     ~list(){
         if(head!=NULL){
-            cout<<"~List "<<endl;
+            // cout<<"~List "<<endl;
             delete head;
             head=NULL;
         }
@@ -157,27 +158,56 @@ class list{
         }
         head=prev;
     }
+
+    int sizeVal(){
+        int idx=0;
+        Node* temp=head;
+        while(temp!=NULL){
+            temp=temp->next;
+            idx++;
+        }
+        return idx;
+    }
+
+    void removeNth(int n){
+        int size=sizeVal();
+        Node* prev=head;
+        for(int i=1;i<(size-n);i++){
+            prev=prev->next;
+        }
+        Node* todelete=prev->next;
+        cout<<"going to delete this:"<<todelete->data<<endl;
+        prev->next=prev->next->next;
+    }
+
+    bool isCycle(Node* head){
+        Node* slow=head;
+        Node* fast=head;
+
+        while(fast!=NULL && fast->next!=NULL){
+            slow=slow->next;
+            fast=fast->next->next;
+
+            if(slow==fast){
+                cout<<"cycle exist "<<endl;
+                return true;
+            }
+        }
+        cout<<"cycle doesn't exist..."<<endl;
+        return false;
+    }
 };
 
 
 
 int main(){
     list ll;
-    ll.push_front(3);
-    ll.push_front(2);
-    ll.push_front(1);
+    ll.push_back(1);
+    ll.push_back(2);
+    ll.push_back(3);
     ll.push_back(4);
+    // ll.tail->next=ll.head;
     ll.printll();
-    // ll.printll();
-    // ll.insertmid(5,2);
-    // ll.insertmid(6,4);
-    // ll.printll();
-    // ll.pop_front();
-    // ll.pop_back();
-    // ll.printll();
-    // cout<<ll.SearchRec(5)<<endl;
-    // cout<<ll.search(5)<<endl;
-
-    ll.reversell();
-    ll.printll();
+    // ll.isCycle(ll.head);
+    ll.removeNth(2);
 }
