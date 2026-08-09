@@ -196,6 +196,46 @@ class list{
         cout<<"cycle doesn't exist..."<<endl;
         return false;
     }
+
+    void removecycle(Node* head){
+        //first to detect cycle
+        Node* slow=head;
+        Node* fast=head;
+        bool iscycle=false;
+
+        while(fast!=NULL && fast->next!=NULL){
+            fast=fast->next->next;
+            slow=slow->next;
+
+            if(slow==fast){
+                iscycle=true;
+                break;
+            }
+        }
+        slow=head;
+        if(!iscycle){
+            cout<<"there is no cycle";
+            return;
+        }
+
+        Node* prev=fast;
+        if(slow==fast){
+            while (fast->next!=slow)
+            {
+                fast=fast->next;
+            }
+            fast->next=NULL;
+        }else{
+            while (slow!=fast)
+            {
+                slow=slow->next;
+                prev=fast;
+                fast=fast->next;
+            }
+            prev->next=NULL;
+        }
+    }
+
 };
 
 
@@ -206,8 +246,9 @@ int main(){
     ll.push_back(2);
     ll.push_back(3);
     ll.push_back(4);
-    // ll.tail->next=ll.head;
+    ll.tail->next=ll.head;
+    // ll.printll();
+    ll.removecycle(ll.head);
     ll.printll();
-    // ll.isCycle(ll.head);
-    ll.removeNth(2);
+    
 }
