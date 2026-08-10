@@ -1,4 +1,5 @@
 #include<iostream>
+// #include<list>
 using namespace std;
 
 class Node{
@@ -37,7 +38,7 @@ class list{
         }
     }
 
-    void printll(){
+    void printll(Node* head){
         Node* temp=head;
         
         while(temp !=NULL){
@@ -236,19 +237,119 @@ class list{
         }
     }
 
+
+
 };
+
+    Node* splitAtmid(Node* head){
+        Node* slow=head;
+        Node* fast=head;
+        Node* prev=NULL;
+
+        while(fast!=NULL && fast->next!=NULL){
+            fast=fast->next->next;
+            prev=slow;
+            slow=slow->next;
+        }
+        if(prev!=NULL){
+            prev->next=NULL;
+        }
+
+        return slow;
+    }
+    // Node* merge(Node* head,Node* righthead){
+    //     list ans;
+    //     Node* i=head;
+    //     Node* j=righthead;
+
+    //     while(i!=NULL && j!=NULL){
+    //         if(i->data <= j->data){
+    //             ans.push_back(i->data);
+    //             i=i->next;
+    //         }else{
+    //             ans.push_back(j->data);
+    //             j=j->next;
+    //         }
+    //     }
+    //     while (i!=NULL)
+    //     {
+    //         ans.push_back(i->data);
+    //         i=i->next;
+    //     }
+    //     while (j!=NULL)
+    //     {
+    //         ans.push_back(j->data);
+    //         j=j->next;
+    //     }
+    //     return ans.head;
+        
+    // }
+    Node* merge(Node* head,Node* righthead){
+        Node* i=head;
+        Node* j=righthead;
+
+        Node* dummy=new Node(-1);
+        Node* curr=dummy;
+
+        while(i!=NULL && j!=NULL){
+            if(i->data <= j->data){
+                curr->next=i;
+                i=i->next;
+            }else{
+                curr->next=j;
+                j=j->next;
+            }
+            curr=curr->next;
+        }
+        while (i!=NULL)
+        {
+            curr->next=i;
+            i=i->next;
+            curr=curr->next;
+        }
+        while (j!=NULL)
+        {
+            curr->next=j;
+            j=j->next;
+            curr=curr->next;
+        }
+        return dummy->next;
+        
+    }
+
+    Node* mergeSort(Node* head){
+        if(head==NULL || head->next==NULL){
+            return head;
+        }
+
+        Node* righthead=splitAtmid(head);
+
+        Node* left= mergeSort(head);
+        Node* right= mergeSort(righthead);
+        
+        return merge(left,right);
+    }
 
 
 
 int main(){
     list ll;
-    ll.push_back(1);
-    ll.push_back(2);
-    ll.push_back(3);
-    ll.push_back(4);
-    ll.tail->next=ll.head;
-    // ll.printll();
-    ll.removecycle(ll.head);
-    ll.printll();
-    
+    // ll.push_back(1);
+    // ll.push_back(2);
+    // ll.push_back(3);
+    // ll.push_back(4);
+    // ll.tail->next=ll.head;
+    // // ll.printll();
+    // ll.removecycle(ll.head);
+
+
+    ll.push_front(1);
+    ll.push_front(2);
+    ll.push_front(3);
+    ll.push_front(4);
+    ll.push_front(5);
+    ll.printll(ll.head);
+    ll.head=mergeSort(ll.head);
+    ll.printll(ll.head);
+
 }
