@@ -257,33 +257,7 @@ class list{
 
         return slow;
     }
-    // Node* merge(Node* head,Node* righthead){
-    //     list ans;
-    //     Node* i=head;
-    //     Node* j=righthead;
 
-    //     while(i!=NULL && j!=NULL){
-    //         if(i->data <= j->data){
-    //             ans.push_back(i->data);
-    //             i=i->next;
-    //         }else{
-    //             ans.push_back(j->data);
-    //             j=j->next;
-    //         }
-    //     }
-    //     while (i!=NULL)
-    //     {
-    //         ans.push_back(i->data);
-    //         i=i->next;
-    //     }
-    //     while (j!=NULL)
-    //     {
-    //         ans.push_back(j->data);
-    //         j=j->next;
-    //     }
-    //     return ans.head;
-        
-    // }
     Node* merge(Node* head,Node* righthead){
         Node* i=head;
         Node* j=righthead;
@@ -330,6 +304,57 @@ class list{
         return merge(left,right);
     }
 
+    Node* reverse(Node* head){
+        Node* curr=head;
+        Node* prev=NULL;
+        
+
+        while(curr!=NULL){
+            Node* next=curr->next;
+            curr->next=prev;
+            prev=curr;
+            curr=next;
+        }
+        head=prev;
+
+        return head;
+    }
+
+    Node* alternateMerege(Node* lefthead,Node* righthead){
+        Node* left=lefthead;
+        Node* right=righthead;
+
+        Node* tail=NULL;
+
+        while(left!=NULL && right!=NULL){
+            Node* leftnext=left->next;
+            Node* rightnext=right->next;
+            
+
+            left->next=right;
+            right->next=leftnext;
+
+            tail=right;
+
+            left=leftnext;
+            right=rightnext;
+        }
+        while(right!=NULL){
+            tail->next=right;
+            tail = right;
+            right = right->next;
+        }
+        return lefthead;
+    }
+
+    Node* ZigZagll(Node* head){
+        Node* righthead=splitAtmid(head);
+
+        Node* reverserighthead=reverse(righthead);
+
+        return alternateMerege(head,reverserighthead);
+    }
+
 
 
 int main(){
@@ -343,13 +368,16 @@ int main(){
     // ll.removecycle(ll.head);
 
 
-    ll.push_front(1);
-    ll.push_front(2);
-    ll.push_front(3);
-    ll.push_front(4);
     ll.push_front(5);
+    ll.push_front(4);
+    ll.push_front(3);
+    ll.push_front(2);
+    ll.push_front(1);
     ll.printll(ll.head);
-    ll.head=mergeSort(ll.head);
+    // ll.head=mergeSort(ll.head);
+    // ll.printll(ll.head);
+
+    ll.head=ZigZagll(ll.head);
     ll.printll(ll.head);
 
 }
